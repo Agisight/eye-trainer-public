@@ -37,10 +37,10 @@ footer{margin-top:48px;color:var(--muted);font-size:15px}
 <h2>The short version</h2>
 <p>Eye Trainer collects nothing. There is no account, no server, no analytics and no advertising. Everything the app knows stays on your phone. A video is made only if you turn recording on in the challenge, and it leaves the phone only if you share it. The microphone works only if you turn on answers by voice, and the sound is not recorded or sent.</p>
 <h2>Camera and face data</h2>
-<p>While you exercise, draw with your eyes or play, the app uses the front camera and Apple's ARKit face tracking. On an iPhone with Face ID this is the TrueDepth camera. From each frame the app reads the direction of your gaze, the position of your head and eyes, how closed each eyelid is, and where your face is and its shape. It uses them to show how closely your eyes followed the marker, to turn the path of your gaze into a drawing, to count blinks, to check that your eyes are closed during a rest, and to draw a frame around your face and a thin mesh over it.</p>
+<p>While you exercise, draw with your eyes or play, the app uses the front camera. On an iPhone the face is tracked by Apple's ARKit, and with Face ID this is the TrueDepth camera. On Android it is found in the ordinary camera picture by Google's MediaPipe, which is built into the app and works without the internet. From each frame the app reads the direction of your gaze, the position of your head and eyes, how closed each eyelid is, and where your face is and its shape. It uses them to show how closely your eyes followed the marker, to turn the path of your gaze into a drawing, to count blinks, to check that your eyes are closed during a rest, and to draw a frame around your face and a thin mesh over it.</p>
 <ul>
 <li>The camera picture and the face data are processed on your device, in memory. They are not used for identification, advertising or any kind of profiling.</li>
-<li>The app never sends them anywhere. Outside the video of the challenge described below, the camera picture is not recorded or stored. What is kept of the path of your gaze is described in the next section.</li>
+<li>The app never sends them anywhere. The Android app has no permission to use the internet at all. Outside the video of the challenge described below, the camera picture is not recorded or stored. What is kept of the path of your gaze is described in the next section.</li>
 <li>In Find the word and In the dots the camera works during the round and only counts blinks. Its picture is not shown, recorded or sent.</li>
 <li>The camera is off when you are not exercising, drawing with your eyes or playing.</li>
 </ul>
@@ -55,13 +55,13 @@ footer{margin-top:48px;color:var(--muted);font-size:15px}
 <p>In Find the word and In the dots you can answer by voice. This is off until you turn it on.</p>
 <ul>
 <li>The microphone works only during a round.</li>
-<li>Speech is recognized by Apple's system on your phone. The sound is not recorded, not kept and not sent anywhere, and the recognized words are erased with the round.</li>
+<li>Speech is recognized on your phone by its own system: Apple's on an iPhone, the one built into the phone on Android. The sound is not recorded, not kept and not sent anywhere, and the recognized words are erased with the round.</li>
 <li>Before iOS 26, the system's own question about speech recognition says that speech data will be sent to Apple. That is a standard text of iOS: this app allows recognition only on the phone.</li>
-<li>If your phone does not have the recognition of your language yet, iOS may download it from Apple. Your voice is not sent anywhere for that.</li>
-<li>You can take back access to the microphone in the iPhone Settings.</li>
+<li>If your phone does not have the recognition of your language yet, the system may download it, from Apple on an iPhone and from Google or the maker of the phone on Android. Your voice is not sent anywhere for that.</li>
+<li>You can take back access to the camera and the microphone in the settings of the phone.</li>
 </ul>
 <h2>Video of a challenge run</h2>
-<p>The challenge has a box "Record a video of my run". It is off every time the app starts.</p>
+<p>This is for the iPhone; the Android app does not record video. The challenge has a box "Record a video of my run". It is off every time the app starts.</p>
 <ul>
 <li>When you start a run with the box ticked, iOS asks for permission to record the screen. The app then records its own screen during the run. The microphone is off. The video shows the camera picture, so it shows your face.</li>
 <li>The video is a temporary file on your phone. It is deleted when you close the result, start another run or leave the run. If the app was closed before that, it is deleted the next time the app starts.</li>
@@ -74,7 +74,7 @@ footer{margin-top:48px;color:var(--muted);font-size:15px}
 <li>The drawings you saved to My drawings.</li>
 <li>Your settings: language, the chosen character, the program, your own set, the speed of the challenge, the style and signature of drawings, sounds and vibration, answers by voice, the reminder, the date of the first launch, whether you have seen the tutorial, and the date you accepted the terms.</li>
 </ul>
-<p>All of it is kept in the app's own storage. Deleting the app deletes it.</p>
+<p>All of it is kept in the app's own storage. Deleting the app deletes it. On Android the app is left out of the cloud backup of the phone.</p>
 <h2>Sharing</h2>
 <p>A result card, the path of your gaze, a drawing or a puzzle for a friend leaves your phone only when you press the share button and choose where to send it. For this the app makes a temporary picture that holds only what you see on it. It stays in the app's temporary folder for a while and is then deleted.</p>
 <h2>Reminders</h2>
@@ -94,10 +94,10 @@ footer{margin-top:48px;color:var(--muted);font-size:15px}
 <h2>Коротко</h2>
 <p>Eye Trainer ничего не собирает. Нет аккаунта, сервера, аналитики и рекламы. Всё, что знает приложение, остаётся на вашем телефоне. Видео создаётся, только если вы включили запись в челлендже, и покидает телефон, только если вы сами им поделились. Микрофон работает, только если вы включили ответы голосом, а звук не записывается и никуда не отправляется.</p>
 <h2>Камера и данные о лице</h2>
-<p>Пока вы делаете упражнение, рисуете глазами или играете, приложение использует фронтальную камеру и отслеживание лица ARKit от Apple. На iPhone с Face ID это камера TrueDepth. Из каждого кадра приложение берёт направление взгляда, положение головы и глаз, степень закрытия каждого века, а также положение лица на экране и его форму. Эти данные нужны, чтобы показать, насколько точно глаза шли за меткой, превратить путь взгляда в рисунок, посчитать моргания, проверить, что во время отдыха глаза закрыты, и нарисовать рамку вокруг лица и тонкую сетку на нём.</p>
+<p>Пока вы делаете упражнение, рисуете глазами или играете, приложение использует фронтальную камеру. На iPhone лицо отслеживает ARKit от Apple, а с Face ID это камера TrueDepth. На Android лицо в обычном изображении с камеры находит MediaPipe от Google: он встроен в приложение и работает без интернета. Из каждого кадра приложение берёт направление взгляда, положение головы и глаз, степень закрытия каждого века, а также положение лица на экране и его форму. Эти данные нужны, чтобы показать, насколько точно глаза шли за меткой, превратить путь взгляда в рисунок, посчитать моргания, проверить, что во время отдыха глаза закрыты, и нарисовать рамку вокруг лица и тонкую сетку на нём.</p>
 <ul>
 <li>Изображение с камеры и данные о лице обрабатываются на устройстве, в памяти. Они не используются для идентификации, рекламы или составления профиля.</li>
-<li>Приложение никуда их не отправляет. Кроме видео челленджа, о котором сказано ниже, изображение с камеры не записывается и не сохраняется. Что остаётся от пути взгляда, описано в следующем разделе.</li>
+<li>Приложение никуда их не отправляет. У приложения для Android вообще нет доступа в интернет. Кроме видео челленджа, о котором сказано ниже, изображение с камеры не записывается и не сохраняется. Что остаётся от пути взгляда, описано в следующем разделе.</li>
 <li>В играх «Найди слово» и «Что в точках» камера работает во время раунда и только считает моргания. Изображение не показывается, не записывается и никуда не отправляется.</li>
 <li>Когда вы не делаете упражнение, не рисуете глазами и не играете, камера выключена.</li>
 </ul>
@@ -112,13 +112,13 @@ footer{margin-top:48px;color:var(--muted);font-size:15px}
 <p>В играх «Найди слово» и «Что в точках» можно отвечать голосом. Это выключено, пока вы сами не включите.</p>
 <ul>
 <li>Микрофон работает только во время раунда.</li>
-<li>Речь распознаёт система Apple прямо на вашем телефоне. Звук не записывается, не сохраняется и никуда не отправляется, а распознанные слова стираются вместе с раундом.</li>
+<li>Речь распознаёт сам телефон: на iPhone — система Apple, на Android — встроенная система телефона. Звук не записывается, не сохраняется и никуда не отправляется, а распознанные слова стираются вместе с раундом.</li>
 <li>До iOS 26 система в своём запросе доступа к распознаванию речи пишет, что речевые данные будут отправлены в Apple. Это стандартный текст iOS: наше приложение разрешает распознавание только на телефоне.</li>
-<li>Если распознавания вашего языка на телефоне ещё нет, iOS может скачать его у Apple. Ваш голос при этом никуда не передаётся.</li>
-<li>Отключить доступ к микрофону можно в Настройках iPhone.</li>
+<li>Если распознавания вашего языка на телефоне ещё нет, система может его скачать: на iPhone — у Apple, на Android — у Google или производителя телефона. Ваш голос при этом никуда не передаётся.</li>
+<li>Отключить доступ к камере и микрофону можно в настройках телефона.</li>
 </ul>
 <h2>Видео забега в челлендже</h2>
-<p>В челлендже есть галочка «Записать видео моего забега». При каждом запуске приложения она снята.</p>
+<p>Это есть только на iPhone: приложение для Android видео не записывает. В челлендже есть галочка «Записать видео моего забега». При каждом запуске приложения она снята.</p>
 <ul>
 <li>Когда вы начинаете забег с этой галочкой, iOS спрашивает разрешение на запись экрана. Затем приложение записывает свой экран во время забега. Микрофон при этом выключен. На видео есть изображение с камеры, то есть ваше лицо.</li>
 <li>Видео — временный файл на телефоне. Он удаляется, когда вы закрываете результат, начинаете новый забег или выходите из забега. Если приложение закрыли раньше, он удалится при следующем запуске.</li>
@@ -131,7 +131,7 @@ footer{margin-top:48px;color:var(--muted);font-size:15px}
 <li>Рисунки, которые вы сохранили в «Мои рисунки».</li>
 <li>Настройки: язык, выбранный персонаж, программа, ваш набор, скорость челленджа, стиль рисунков и подпись на них, звуки и вибрация, ответы голосом, напоминание, дата первого запуска, пройдено ли обучение и дата принятия условий.</li>
 </ul>
-<p>Всё это лежит в хранилище приложения и удаляется вместе с приложением.</p>
+<p>Всё это лежит в хранилище приложения и удаляется вместе с приложением. На Android эти данные не попадают в облачную копию телефона.</p>
 <h2>Отправка результатов</h2>
 <p>Карточка результата, путь взгляда, рисунок или загадка для друга покидают телефон, только когда вы нажимаете «Поделиться» или «Поделиться картинкой» и сами выбираете, куда их отправить. Для этого приложение создаёт временную картинку, на которой только то, что вы видите. Она какое-то время лежит во временной папке приложения, а потом удаляется.</p>
 <h2>Напоминания</h2>

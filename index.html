@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eye Trainer: support</title>
+<title>Eye Trainer: draw and play with your eyes</title>
+<meta name="description" content="An iPhone app that follows your eyes with the front camera. Exercises, drawing and games. Built with React Native, MobX, TypeScript and Swift.">
+<meta property="og:title" content="Eye Trainer: draw and play with your eyes">
+<meta property="og:description" content="An iPhone app that follows your eyes with the front camera.">
+<meta property="og:image" content="https://agisight.github.io/eye-trainer-public/screens/1-exercise.jpg">
 <link rel="icon" href="./icon.png">
 <style>
 :root{color-scheme:light dark;--bg:#F4F7FA;--paper:#fff;--ink:#13202B;--muted:#5A6B7A;--accent:#1479C9;--line:#DCE4EB}
@@ -11,7 +15,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 main{max-width:720px;margin:0 auto;padding:40px 24px 80px}
-header{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:40px}
 header img{width:64px;height:64px;border-radius:14px}
 header a{color:var(--ink);text-decoration:none;font-weight:700;font-size:20px}
 h1{font-size:34px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
@@ -23,15 +27,52 @@ a{color:var(--accent)}
 .langs{display:flex;gap:16px;margin:0 0 28px}
 section[lang]{scroll-margin-top:24px}
 hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+.hero,.feature{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center}
+.wide{max-width:1040px;margin:0 auto;padding:40px 24px 0}
+.wide+main{padding-top:16px}
+.hero h1{font-size:clamp(38px,6vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px}
+.lead{font-size:20px;max-width:32em}
+.shot{display:block;width:100%;height:auto;border-radius:28px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:13px 22px;border-radius:12px;margin:8px 16px 8px 0}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.feature{margin-top:88px}
+.feature h2{font-size:30px;line-height:1.2;margin:0 0 12px}
+.feature p{max-width:32em}
+.flip{grid-template-columns:300px 1fr}.flip .shot{order:-1}
+.two{grid-template-columns:1fr 460px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair .shot{border-radius:22px}
+.built{margin-top:88px;border-top:1px solid var(--line);padding-top:40px}
+.built h2{font-size:30px;margin:0 0 20px}
+.built dl{display:grid;grid-template-columns:190px 1fr;gap:14px 24px;margin:0 0 20px}
+.built dt{font-weight:600}.built dd{margin:0}
+@media (max-width:760px){.hero,.feature,.flip,.two{grid-template-columns:1fr;gap:28px}.flip .shot{order:0}.hero>.shot,.feature>.shot{max-width:320px;margin:0 auto}.feature,.built{margin-top:64px}.built dl{grid-template-columns:1fr;gap:2px}.built dd{margin-bottom:14px}}
 footer{margin-top:48px;color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
-<main>
+<div class="wide">
 <header><img src="./icon.png" alt=""><a href="./">Eye Trainer</a></header>
+<div class="hero"><div>
+<h1>Draw and play with your eyes</h1>
+<p class="lead">Eye Trainer is an iPhone app that follows your gaze with the front camera. Do short exercises, draw a picture with a look, or play a game.</p>
+<p><a class="btn" href="mailto:agisight@gmail.com?subject=Eye%20Trainer%20TestFlight">Ask for a TestFlight invite</a><a href="#built" style="white-space:nowrap">How it is built</a></p>
+<p class="muted">Now in testing. A trainer, not a treatment.</p>
+</div><img class="shot" src="screens/1-exercise.jpg" width="480" height="1044" alt="An exercise: a pink marker moves in a figure eight, a white ring shows the gaze, and the score is 88 percent"></div>
+<div class="feature flip"><div><h2>Your gaze becomes a drawing</h2><p>Follow the light around a heart, a butterfly or a star. The path of your eyes turns into a line of neon, gold dust, aurora or ink. Save the picture or share it.</p></div><img class="shot" src="screens/2-art.jpg" width="480" height="1044" loading="lazy" alt="A neon heart being drawn by the gaze"></div>
+<div class="feature two"><div><h2>Answer the games out loud</h2><p>Find the hidden picture or word before the time runs out. Tap the answer or just say it. Speech is recognized on the phone and is not recorded or sent.</p></div><div class="pair"><img class="shot" src="screens/3-dots.jpg" width="480" height="1044" loading="lazy" alt="In the dots: a cat hidden in a mosaic"><img class="shot" src="screens/4-word.jpg" width="480" height="1044" loading="lazy" alt="Find the word: a field of letters and four answers"></div></div>
+<div class="feature flip"><div><h2>See where your eyes went</h2><p>After an exercise, the app draws the path of your gaze over the path of the marker. You see where you were on it, a little behind, or away from it.</p></div><img class="shot" src="screens/5-path.jpg" width="480" height="1044" loading="lazy" alt="The path of the gaze over a figure eight"></div>
+<section class="built" id="built"><h2>How it is built</h2>
+<dl><dt>App</dt><dd>React Native (Expo), MobX and TypeScript</dd>
+<dt>Eye tracking</dt><dd>A native Swift module on ARKit, with the Face ID camera</dd>
+<dt>Voice answers</dt><dd>A native Swift module on Apple's speech recognition</dd>
+<dt>Privacy</dt><dd>No account, no server, no analytics. Everything stays on the phone</dd>
+<dt>Languages</dt><dd>35, including right-to-left Arabic and Hebrew</dd></dl>
+<p>Made by <a href="https://agisight.github.io/">Ali Kuzhuget</a>.</p>
+<p class="muted">The screens come from the simulator, and the scores are examples. A painted portrait stands in for the camera picture.</p></section>
+</div>
+<main id="support">
 <nav class="langs"><a href="#en">English</a><a href="#ru">Русский</a></nav>
 <section id="en" lang="en">
-<h1>Eye Trainer</h1>
+<h1>About the app and support</h1>
 <p class="muted">A trainer for eye movement, with games. Not a treatment.</p>
 <div class="card">
 <p>You follow a marker on the screen with your eyes, and the front camera of the iPhone shows how closely they kept up. You can also draw with your gaze in Art, and search for hidden words and pictures in the games. The app is in 35 languages.</p>
@@ -51,7 +92,7 @@ footer{margin-top:48px;color:var(--muted);font-size:15px}
 </section>
 <hr>
 <section id="ru" lang="ru">
-<h1>Eye Trainer</h1>
+<h1>О приложении и поддержка</h1>
 <p class="muted">Тренажёр движений глаз с играми. Не лечение.</p>
 <div class="card">
 <p>Вы следите глазами за меткой на экране, а фронтальная камера iPhone показывает, насколько точно они шли за ней. Ещё можно рисовать взглядом в разделе «Арт» и искать спрятанные слова и картинки в играх. Приложение переведено на 35 языков.</p>
